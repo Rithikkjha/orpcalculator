@@ -245,6 +245,18 @@ class ORPCalculatorApp:
         self.acc_total_label = ttk.Label(self.acc_frame, text="", style='Header.TLabel')
         self.acc_total_label.pack(anchor='e', pady=(5, 0))
 
+        # Tab 4: Rule Details
+        self.rule_frame = ttk.Frame(self.notebook, padding=10)
+        self.notebook.add(self.rule_frame, text="  ℹ️ Rule Details  ")
+
+        self.rule_tree = ttk.Treeview(self.rule_frame, columns=('Field', 'Value'),
+                                       show='headings', height=12)
+        self.rule_tree.heading('Field', text='Field')
+        self.rule_tree.heading('Value', text='Value')
+        self.rule_tree.column('Field', width=250)
+        self.rule_tree.column('Value', width=250)
+        self.rule_tree.pack(fill='both', expand=True)
+
     def on_state_change(self, event=None):
         state = self.state_var.get().strip()
         categories = self.df_rules[self.df_rules['State / UT'].str.strip() == state]['Category'].str.strip().unique()
@@ -437,6 +449,24 @@ class ORPCalculatorApp:
             self.acc_total_label.config(text=f"Total Accessories: ₹{acc_total:,.2f}")
         else:
             self.acc_total_label.config(text="No accessories found for this model/variant.")
+
+        # Rule Details table
+        for item in self.rule_tree.get_children():
+            self.rule_tree.delete(item)
+        self.rule_tree.insert('', 'end', values=('State', state))
+        self.rule_tree.insert('', 'end', values=('Zone', rule.get('Zone', '')))
+        self.rule_tree.insert('', 'end', values=('Category', rule.get('Category', '')))
+        self.rule_tree.insert('', 'end', values=('Conditional Operator', rule.get('Conditional Operator', '')))
+        self.rule_tree.insert('', 'end', values=('Category Value1', rule.get('Category Value1', '')))
+        self.rule_tree.insert('', 'end', values=('Category Value2', rule.get('Category Value2', '')))
+        self.rule_tree.insert('', 'end', values=('Unit of Measurement', rule.get('Unit of Measurement', '')))
+        self.rule_tree.insert('', 'end', values=('IsWithOutGST', rule.get('IsWithOutGST', '')))
+        self.rule_tree.insert('', 'end', values=('GST Rate', f"{gst_rate}"))
+        if is_without_gst == 'yes':
+            self.rule_tree.insert('', 'end', values=('GST-Adjusted Price', f"₹{adj_price:,.2f}"))
+        self.rule_tree.insert('', 'end', values=('Road Tax Rate', f"{road_tax_val} ({'percentage' if road_tax_val < 1 else 'flat'})"))
+        self.rule_tree.insert('', 'end', values=('Road Safety Tax Category', rst_category if rst_category else 'N/A'))
+        self.rule_tree.insert('', 'end', values=('Modified Date', rule.get('Modified Date (YYYY-MM-DD)', '')))
 
 
 if __name__ == '__main__':
