@@ -149,8 +149,9 @@ class ORPCalculatorApp:
         self.state_combo = ttk.Combobox(left, textvariable=self.state_var, values=states,
                                          state='readonly', width=35)
         self.state_combo.pack(anchor='w', pady=(0, 8))
-        if 'GUJARAT' in states:
-            self.state_combo.set('GUJARAT')
+        if states:
+            self.state_combo.set(states[0])
+        self.state_combo.bind('<<ComboboxSelected>>', self.on_state_change)
 
         # Model
         ttk.Label(left, text="Model:", style='Header.TLabel').pack(anchor='w', pady=(5, 2))
@@ -177,10 +178,12 @@ class ORPCalculatorApp:
         self.engine_var = tk.StringVar(value="124.76")
         ttk.Entry(left, textvariable=self.engine_var, width=37, font=('Segoe UI', 10)).pack(anchor='w', pady=(0, 8))
 
-        # Vehicle Weight
-        ttk.Label(left, text="Vehicle Weight (KG):", style='Header.TLabel').pack(anchor='w', pady=(5, 2))
+        # Vehicle Weight (only shown for weight-based states)
+        self.weight_label = ttk.Label(left, text="Vehicle Weight (KG) ⚠️ Required:", style='Header.TLabel')
         self.weight_var = tk.StringVar(value="109.0")
-        ttk.Entry(left, textvariable=self.weight_var, width=37, font=('Segoe UI', 10)).pack(anchor='w', pady=(0, 8))
+        self.weight_entry = ttk.Entry(left, textvariable=self.weight_var, width=37, font=('Segoe UI', 10))
+        # Hidden by default, shown when state needs weight
+        self.weight_visible = False
 
         # Calculate button
         ttk.Button(left, text="🔢  Calculate ORP", style='Calc.TButton',
@@ -241,6 +244,20 @@ class ORPCalculatorApp:
 
         self.acc_total_label = ttk.Label(self.acc_frame, text="", style='Header.TLabel')
         self.acc_total_label.pack(anchor='e', pady=(5, 0))
+
+    def on_state_change(self, event=None):
+        state = self.state_var.get().strip()
+        categories = self.df_rules[self.df_rules['State / UT'].str.strip() == state]['Category'].str.strip().unique()
+        needs_weight = 'Weight' in categories
+
+        if needs_weight and not self.weight_visible:
+            self.weight_label.pack(anchor='w', pady=(5, 2))
+            self.weight_entry.pack(anchor='w', pady=(0, 8))
+            self.weight_visible = True
+        elif not needs_weight and self.weight_visible:
+            self.weight_label.pack_forget()
+            self.weight_entry.pack_forget()
+            self.weight_visible = False
 
     def on_model_change(self, event=None):
         model = self.model_var.get().strip()

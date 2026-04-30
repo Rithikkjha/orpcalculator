@@ -137,7 +137,15 @@ selected_variant = st.sidebar.selectbox("Variant", variants_for_model if variant
 
 ex_showroom_price = st.sidebar.number_input("Ex-Showroom Price (₹)", min_value=0, value=79500, step=500)
 engine_capacity = st.sidebar.number_input("Engine Capacity (CC)", min_value=0.0, value=124.76, step=0.01, format="%.2f")
-vehicle_weight = st.sidebar.number_input("Vehicle Weight (KG)", min_value=0.0, value=109.0, step=0.5, format="%.1f")
+
+# Only show weight input if the selected state has weight-based rules
+state_categories = df_rules[df_rules['State / UT'].str.strip() == selected_state]['Category'].str.strip().unique()
+state_needs_weight = 'Weight' in state_categories
+
+if state_needs_weight:
+    vehicle_weight = st.sidebar.number_input("Vehicle Weight (KG) ⚠️ Required for this state", min_value=0.0, value=109.0, step=0.5, format="%.1f")
+else:
+    vehicle_weight = 0.0
 
 calculate_btn = st.sidebar.button("🔢 Calculate ORP", type="primary", use_container_width=True)
 

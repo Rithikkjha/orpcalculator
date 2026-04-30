@@ -1,0 +1,15 @@
+Category,CategoryValue1,CategoryValue2,ConditionalOperator,Amount,IsPercentage,AmountCategory,SequenceNumber,Modified Date (YYYY-MM-DD)
+EngineCapacity,75,150,">,<=",95,1,IDV,1,2023/05/25
+EngineCapacity,75,150,">,<=",1.708,1,Basic OD Premium,2,2023/05/25
+EngineCapacity,75,150,">,<=",0,1,OD Premium After Discount,3,2023/05/25
+EngineCapacity,75,150,">,<=",0,0,Add on (Zero Dep),4,2023/05/25
+EngineCapacity,75,150,">,<=",3851,0,Basic TP Premium,5,2023/05/25
+EngineCapacity,75,150,">,<=",450,0,CPA,6,2024/03/11
+EngineCapacity,75,150,">,<=",18,1,GST,7,2023/05/25
+EngineCapacity,150,350,">,<=",95,1,IDV,1,2023/05/25
+EngineCapacity,150,350,">,<=",1.793,1,Basic OD Premium,2,2023/05/25
+EngineCapacity,150,350,">,<=",0,1,OD Premium After Discount,3,2023/05/25
+EngineCapacity,150,350,">,<=",0,0,Add on (Zero Dep),4,2023/05/25
+EngineCapacity,150,350,">,<=",7365,0,Basic TP Premium,5,2023/09/25
+EngineCapacity,150,350,">,<=",450,0,CPA,6,2024/03/11
+EngineCapacity,150,350,">,<=",18,1,GST,7,2023/05/25
